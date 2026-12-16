@@ -13,7 +13,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1240px
 
 .report-toolbar{display:flex;justify-content:flex-end;margin:0 0 14px}.report-panel{margin-bottom:16px}.report-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}.report-controls .field{margin:4px 0}.report-results{margin-top:18px}.report-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.report-kpi{background:#101824;border:1px solid var(--line);border-radius:11px;padding:13px}.report-kpi .label{font-size:11px;color:var(--muted)}.report-kpi .value{font-size:21px;font-weight:750;margin-top:4px}.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.report-chart{height:190px;display:flex;align-items:end;gap:7px;padding:16px 4px 27px;border-bottom:1px solid var(--line);overflow-x:auto}.report-barwrap{flex:1;min-width:24px;height:100%;display:flex;align-items:end;justify-content:center;position:relative}.report-bar{width:min(32px,80%);min-height:2px;background:linear-gradient(180deg,#79aef4,#3c689e);border-radius:5px 5px 2px 2px}.report-barlabel{position:absolute;bottom:-24px;font-size:10px;color:var(--muted);white-space:nowrap}.report-insight{background:#101824;border:1px solid var(--line);border-radius:11px;padding:13px;margin-top:12px;font-size:13px}.report-insight strong{color:var(--green)}.report-empty{color:var(--muted);font-size:13px;padding:20px 4px}
 @media(max-width:850px){.report-kpis{grid-template-columns:repeat(2,1fr)}.report-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.report-grid{grid-template-columns:1fr}}
-@media(max-width:500px){.report-controls{grid-template-columns:1fr 1fr}.report-kpi .value{font-size:18px}}
+@media(max-width:500px){.report-controls{grid-template-columns:1fr 1fr}.report-kpi .value{font-size:18px}}\n#profilePhoto{color:var(--muted);font-size:12px}#profilePreview:not([src]),#profilePreview[src=""]{display:none}
 
 </style>
 </head>
@@ -21,7 +21,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1240px
 <div class="shell">
 <header class="top">
  <div class="brand"><div class="logo">AKS</div><div><h1>AKS Employee Time Quota Tracker by template team</h1><p>Monthly work time, tracked clearly.</p></div></div>
- <div class="userbar hidden" id="userbar"><span id="welcome"></span><button class="btn quiet small" id="logout">Sign out</button></div>
+ <div class="userbar hidden" id="userbar"><span id="welcome"></span><button class="btn quiet small" id="openProfile">Profile account</button><button class="btn quiet small" id="logout">Sign out</button></div>
 </header>
 
 <section class="panel auth" id="auth">
@@ -51,6 +51,20 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1240px
 
 <main id="app" class="hidden">
  
+ <section class="panel hidden" id="profilePanel" style="margin-bottom:16px">
+  <div class="sectionhead"><div><h2>Profile account</h2><div class="muted" style="font-size:12px;margin-top:4px">Update your personal account details and profile photo.</div></div><button class="btn quiet small" id="closeProfile">Close</button></div>
+  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+   <img id="profilePreview" alt="Profile photo" src="" style="width:82px;height:82px;border-radius:50%;object-fit:cover;background:#243349;border:2px solid var(--line);display:none">
+   <div><div style="font-weight:650">Profile photo</div><div class="muted" style="font-size:12px">PNG, JPG, or WebP · maximum 300 KB</div><input id="profilePhoto" type="file" accept="image/png,image/jpeg,image/webp" style="margin-top:8px;max-width:100%"><button class="btn quiet small" id="removePhoto" type="button">Remove photo</button></div>
+  </div>
+  <div class="report-controls" style="margin-top:10px">
+   <div class="field"><label>USERNAME</label><input id="profileUsername" maxlength="32"></div>
+   <div class="field"><label>EMAIL</label><input id="profileEmail" type="email" maxlength="254"></div>
+   <div class="field"><label>NEW PASSWORD (OPTIONAL)</label><input id="profileNewPassword" type="password" minlength="12" maxlength="128" placeholder="Leave blank to keep current"></div>
+   <div class="field"><label>CURRENT PASSWORD (REQUIRED)</label><input id="profileCurrentPassword" type="password" autocomplete="current-password" placeholder="Confirm your changes"></div>
+  </div>
+  <button class="btn primary" id="saveProfile">Save profile changes</button><div class="message" id="profileMsg" role="status"></div>
+ </section>
  <div class="report-toolbar"><button class="btn primary" id="showReport">📊 Summary report</button></div>
  <section class="panel report-panel hidden" id="reportPanel">
   <div class="sectionhead"><div><h2>Summary report</h2><div class="muted" id="reportPeriodTitle" style="font-size:12px;margin-top:4px">Choose a reporting period.</div></div><button class="btn quiet small" id="closeReport">Close</button></div>
@@ -125,7 +139,14 @@ $("loginBtn").onclick=async()=>{try{const r=await post("/api/login",{username:$(
 $("registerBtn").onclick=async()=>{try{await post("/api/register",{username:$("regUser").value,email:$("regEmail").value,password:$("regPass").value});showAuth("login");$("authMsg").textContent="Account created. You can now sign in.";}catch(e){$("authMsg").textContent=e.message;}};
 $("bootstrapBtn").onclick=async()=>{try{const r=await post("/api/bootstrap-admin",{secret:$("setupSecret").value,username:$("adminUser").value,email:$("adminEmail").value,password:$("adminPass").value});$("authMsg").textContent=r.message;}catch(e){$("authMsg").textContent=e.message;}};
 $("logout").onclick=async()=>{try{await post("/api/logout",{});}finally{state.user=null;$("app").classList.add("hidden");$("userbar").classList.add("hidden");$("auth").classList.remove("hidden");}};
-async function enterApp(){ $("auth").classList.add("hidden");$("app").classList.remove("hidden");$("userbar").classList.remove("hidden");$("welcome").textContent="Signed in as "+state.user.username;$("adminPanel").classList.toggle("hidden",state.user.role!=="admin");state.selected=localToday();state.month=state.selected.slice(0,7);await loadMonth();if(state.user.role==="admin")loadUsers();}
+async function enterApp(){ $("auth").classList.add("hidden");$("app").classList.remove("hidden");$("userbar").classList.remove("hidden");$("welcome").textContent="Signed in as "+state.user.username;renderProfileAvatar();$("adminPanel").classList.toggle("hidden",state.user.role!=="admin");state.selected=localToday();state.month=state.selected.slice(0,7);await loadMonth();if(state.user.role==="admin")loadUsers();}
+let selectedAvatarData;
+function renderProfileAvatar(){const img=$("profilePreview");if(state.user?.avatarData){img.src=state.user.avatarData;img.style.display="block";}else{img.removeAttribute("src");img.style.display="none";}}
+$("openProfile").onclick=()=>{$("profilePanel").classList.remove("hidden");$("profileUsername").value=state.user.username;$("profileEmail").value=state.user.email;$("profileCurrentPassword").value="";$("profileNewPassword").value="";$("profilePhoto").value="";selectedAvatarData=undefined;renderProfileAvatar();$("profileMsg").textContent="";$("profilePanel").scrollIntoView({behavior:"smooth",block:"start"});};
+$("closeProfile").onclick=()=>{$("profilePanel").classList.add("hidden");};
+$("profilePhoto").onchange=()=>{const file=$("profilePhoto").files?.[0];if(!file)return;if(!["image/png","image/jpeg","image/webp"].includes(file.type)){ $("profileMsg").textContent="Choose a PNG, JPG, or WebP image."; $("profilePhoto").value="";return;}if(file.size>300*1024){$("profileMsg").textContent="Photo is too large. Maximum size is 300 KB."; $("profilePhoto").value="";return;}const reader=new FileReader();reader.onload=()=>{selectedAvatarData=reader.result;$("profilePreview").src=selectedAvatarData;$("profilePreview").style.display="block";};reader.readAsDataURL(file);};
+$("removePhoto").onclick=()=>{selectedAvatarData=null;$("profilePreview").removeAttribute("src");$("profilePreview").style.display="none";$("profilePhoto").value="";};
+$("saveProfile").onclick=async()=>{const currentPassword=$("profileCurrentPassword").value;if(!currentPassword){$("profileMsg").textContent="Enter your current password to save changes.";return;}const payload={username:$("profileUsername").value,email:$("profileEmail").value,currentPassword};if($("profileNewPassword").value)payload.newPassword=$("profileNewPassword").value;if(selectedAvatarData!==undefined)payload.avatarData=selectedAvatarData;const btn=$("saveProfile");btn.disabled=true;try{const r=await patch("/api/profile",payload);state.user=r.user;$("welcome").textContent="Signed in as "+state.user.username;$("profileCurrentPassword").value="";$("profileNewPassword").value="";selectedAvatarData=undefined;renderProfileAvatar();$("profileMsg").textContent=r.message;}catch(e){$("profileMsg").textContent=e.message;}finally{btn.disabled=false;}};
 async function loadMonth(){const data=await api("/api/data?month="+state.month);state.entries=data.entries;state.unlocked=data.unlockedSundays;state.quota=data.quotaMinutes;state.defaultQuota=data.defaultQuotaMinutes;state.override=data.isMonthOverride;$("quotaHours").value=(state.quota/60).toFixed(2).replace(/\.00$/,"");$("defaultQuotaHours").value=(state.defaultQuota/60).toFixed(2).replace(/\.00$/,"");$("quotaMode").textContent=state.override?"Using a saved override for "+state.month+".":"Using your personal default for "+state.month+".";render();}
 function entryFor(date){return state.entries.find(e=>e.work_date===date);}
 function render(){renderCalendar();renderStats();renderChart();renderEditor();}
