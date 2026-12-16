@@ -32,13 +32,13 @@ async function currentUser(request, env) {
   const token = getCookie(request, COOKIE);
   if (!token) return null;
   const tokenHash = await digest(token);
-  const row = await env.DB.prepare(`SELECT u.id,u.username,u.email,u.role,u.active,u.default_quota_minutes
+  const row = await env.DB.prepare(`SELECT u.id,u.username,u.email,u.role,u.active,u.default_quota_minutes,u.avatar_data
     FROM sessions s JOIN users u ON u.id=s.user_id
     WHERE s.token_hash=? AND s.expires_at > datetime('now') AND u.active=1`).bind(tokenHash).first();
   return row || null;
 }
 function publicUser(u) {
-  return { id:u.id, username:u.username, email:u.email, role:u.role, defaultQuotaMinutes:u.default_quota_minutes };
+  return { id:u.id, username:u.username, email:u.email, role:u.role, defaultQuotaMinutes:u.default_quota_minutes, avatarData:u.avatar_data || null };
 }
 async function requireOrigin(request) {
   const origin = request.headers.get("Origin");
@@ -111,6 +111,43 @@ async function api(request, env) {
   const user = await requireUser(request, env);
   if (path === "/api/me" && method === "GET") return user ? json({user:publicUser(user)}) : fail("Please sign in.",401);
   if (!user) return fail("Please sign in.", 401);
+
+  if (path === "/api/profile" && method === "PATCH") {
+    const b = await body(request);
+    if (!b || typeof b.currentPassword !== "string" || !b.currentPassword) return fail("Enter your current password to confirm profile changes.");
+    const stored = await env.DB.prepare("SELECT password_hash,password_salt FROM users WHERE id=?").bind(user.id).first();
+    const currentHash = await passwordHash(b.currentPassword, stored.password_salt);
+    if (currentHash !== stored.password_hash) return fail("Your current password is incorrect.", 403);
+    const updates = [];
+    if (b.username !== undefined) {
+      const username = String(b.username).trim();
+      if (!/^[a-zA-Z0-9_.-]{3,32}$/.test(username)) return fail("Username must be 3–32 characters and use letters, numbers, dot, underscore, or hyphen.");
+      updates.push({sql:"UPDATE users SET username=? WHERE id=?",args:[username,user.id]});
+    }
+    if (b.email !== undefined) {
+      const email = String(b.email).trim().toLowerCase();
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254) return fail("Enter a valid email address.");
+      updates.push({sql:"UPDATE users SET email=? WHERE id=?",args:[email,user.id]});
+    }
+    if (b.newPassword !== undefined && b.newPassword !== "") {
+      if (typeof b.newPassword !== "string" || b.newPassword.length < 12 || b.newPassword.length > 128) return fail("New password must be 12–128 characters.");
+      const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+      const hash = await passwordHash(b.newPassword,salt);
+      updates.push({sql:"UPDATE users SET password_hash=?,password_salt=? WHERE id=?",args:[hash,salt,user.id]});
+    }
+    if (b.avatarData !== undefined) {
+      if (b.avatarData !== null) {
+        if (typeof b.avatarData !== "string" || !/^data:image\\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(b.avatarData) || b.avatarData.length > 410000) return fail("Profile photo must be PNG, JPG, or WebP and no larger than 300 KB.");
+      }
+      updates.push({sql:"UPDATE users SET avatar_data=? WHERE id=?",args:[b.avatarData,user.id]});
+    }
+    if (!updates.length) return fail("No profile changes were provided.");
+    try {
+      await env.DB.batch(updates.map(x=>env.DB.prepare(x.sql).bind(...x.args)));
+    } catch { return fail("That username or email is already being used by another account.",409); }
+    const updated = await env.DB.prepare("SELECT id,username,email,role,default_quota_minutes,avatar_data FROM users WHERE id=?").bind(user.id).first();
+    return json({user:publicUser(updated),message:"Profile updated."});
+  }
 
   if (path === "/api/settings" && method === "PATCH") {
     const b = await body(request);
