@@ -67,7 +67,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1240px
  </section>
  <section class="panel hidden" id="employeeViewer" style="margin-bottom:16px">
   <div class="sectionhead"><div><h2>Administrator · Employee records</h2><div class="muted" style="font-size:12px">Select an employee to view their records. Access is read-only.</div></div><button class="btn small quiet" id="viewOwnRecords">My records</button></div>
-  <div id="employeeList" style="max-height:220px;overflow-y:auto;display:grid;gap:7px;padding-right:5px"></div>
+  <div id="employeeList" style="max-height:270px;overflow-y:auto;display:grid;grid-auto-rows:minmax(48px,auto);gap:7px;padding-right:5px"></div>
   <div class="message" id="employeeViewerMsg" role="status"></div>
  </section>
  <div class="report-toolbar"><button class="btn primary" id="showReport">📊 Summary report</button></div>
