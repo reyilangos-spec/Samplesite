@@ -83,7 +83,8 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1240px
 <div id="tooltip" class="tooltip hidden"></div>
 <script>
 const $ = id => document.getElementById(id);
-const state = {user:null, month:new Date().toISOString().slice(0,7), selected:null, entries:[], unlocked:[], quota:12000, defaultQuota:12000, override:false};
+const initialNow = new Date(); const initialMonth = initialNow.getFullYear()+"-"+String(initialNow.getMonth()+1).padStart(2,"0");
+const state = {user:null, month:initialMonth, selected:null, entries:[], unlocked:[], quota:12000, defaultQuota:12000, override:false};
 const fmt = mins => { const h=Math.floor(mins/60),m=mins%60; return h+"h "+String(m).padStart(2,"0")+"m"; };
 const api = async (path, options={}) => {
  const res=await fetch(path,{credentials:"same-origin",...options,headers:{"content-type":"application/json",...(options.headers||{})}});
