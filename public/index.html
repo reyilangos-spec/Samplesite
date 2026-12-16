@@ -65,6 +65,11 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1240px
   </div>
   <button class="btn primary" id="saveProfile">Save profile changes</button><div class="message" id="profileMsg" role="status"></div>
  </section>
+ <section class="panel hidden" id="employeeViewer" style="margin-bottom:16px">
+  <div class="sectionhead"><div><h2>Administrator · Employee records</h2><div class="muted" style="font-size:12px">Select an employee to view their records. Access is read-only.</div></div><button class="btn small quiet" id="viewOwnRecords">My records</button></div>
+  <div id="employeeList" style="max-height:220px;overflow-y:auto;display:grid;gap:7px;padding-right:5px"></div>
+  <div class="message" id="employeeViewerMsg" role="status"></div>
+ </section>
  <div class="report-toolbar"><button class="btn primary" id="showReport">📊 Summary report</button></div>
  <section class="panel report-panel hidden" id="reportPanel">
   <div class="sectionhead"><div><h2>Summary report</h2><div class="muted" id="reportPeriodTitle" style="font-size:12px;margin-top:4px">Choose a reporting period.</div></div><button class="btn quiet small" id="closeReport">Close</button></div>
@@ -110,11 +115,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1240px
   </section>
  </div>
  <section class="panel graphpanel"><div class="sectionhead"><h2>Daily work time</h2><span class="muted" style="font-size:11px">Hover or tap a bar for details</span></div><div class="chart" id="chart"></div></section>
- <section class="panel hidden" id="employeeViewer" style="margin-bottom:16px">
-  <div class="sectionhead"><div><h2>Administrator · Employee records</h2><div class="muted" style="font-size:12px">Select an employee to view their records. Access is read-only.</div></div><button class="btn small quiet" id="viewOwnRecords">My records</button></div>
-  <div id="employeeList" style="max-height:220px;overflow-y:auto;display:grid;gap:7px;padding-right:5px"></div>
-  <div class="message" id="employeeViewerMsg" role="status"></div>
- </section>
+ 
  <section class="panel admin hidden" id="adminPanel"><div class="sectionhead"><h2>Administrator · Account management</h2><button class="btn small" id="refreshUsers">Refresh</button></div><div style="overflow:auto"><table><thead><tr><th>USERNAME</th><th>EMAIL</th><th>ROLE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="usersTable"></tbody></table></div><div class="message" id="adminMsg"></div></section>
 </main>
 <div class="foot">AKS Employee Time Quota Tracker · Timezone: Asia/Manila</div>
