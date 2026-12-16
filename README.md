@@ -53,7 +53,7 @@ The Worker serves the static site from `public/` and the API from `src/worker.js
 ## Configuration notes
 - The default monthly quota is 200 hours (12,000 minutes).
 - Daily entries are limited to 24 hours per date.
-- The calendar uses the browser's local date; the intended business timezone is Asia/Manila. Ensure employee devices use Philippine time.
+- Current-date and workday calculations use the Asia/Manila timezone, regardless of the employee device timezone.
 - `schema.sql` is a standalone schema reference; use the migration for normal deployment.
 
 ## Security and production readiness
