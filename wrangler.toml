@@ -11,7 +11,7 @@ not_found_handling = "single-page-application"
 [[d1_databases]]
 binding = "DB"
 database_name = "aks-time-quota-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "56f0af31-93b8-44fc-9564-92a747662dbb"
 migrations_dir = "migrations"
 
 [vars]
