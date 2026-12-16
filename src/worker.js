@@ -216,6 +216,23 @@ async function api(request, env) {
     const result = await env.DB.prepare("SELECT id,username,email,role,active,default_quota_minutes,created_at FROM users ORDER BY created_at DESC").all();
     return json({users:result.results});
   }
+  if (path.startsWith("/api/admin/employees/") && path.endsWith("/data") && method === "GET") {
+    if (user.role !== "admin") return fail("Administrator access required.",403);
+    const parts = path.split("/");
+    const targetId = parts[4];
+    const month = url.searchParams.get("month") || "";
+    if (!targetId || !validMonth(month)) return fail("Employee and valid month are required.");
+    const target = await env.DB.prepare("SELECT id,username,default_quota_minutes FROM users WHERE id=? AND role='employee'").bind(targetId).first();
+    if (!target) return fail("Employee not found.",404);
+    const [entries, unlocked, override] = await Promise.all([
+      env.DB.prepare("SELECT work_date,minutes,note FROM entries WHERE user_id=? AND work_date LIKE ? ORDER BY work_date").bind(targetId,month+"-%").all(),
+      env.DB.prepare("SELECT work_date FROM unlocked_sundays WHERE user_id=? AND work_date LIKE ?").bind(targetId,month+"-%").all(),
+      env.DB.prepare("SELECT quota_minutes FROM month_quotas WHERE user_id=? AND month=?").bind(targetId,month).first()
+    ]);
+    return json({month,employee:{id:target.id,username:target.username},entries:entries.results,unlockedSundays:unlocked.results.map(x=>x.work_date),
+      quotaMinutes:override ? override.quota_minutes : target.default_quota_minutes,
+      isMonthOverride:!!override,defaultQuotaMinutes:target.default_quota_minutes});
+  }
   if (path.startsWith("/api/admin/users/") && method === "PATCH") {
     if (user.role !== "admin") return fail("Administrator access required.",403);
     const targetId = path.split("/").pop(), b = await body(request);
