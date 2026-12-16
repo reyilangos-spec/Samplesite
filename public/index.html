@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151f">
+<title>AKS Employee Time Quota Tracker by template team</title>
+<style>
+:root{color-scheme:dark;--bg:#0d121b;--panel:#151d29;--panel2:#1b2635;--line:#293648;--text:#e8edf5;--muted:#98a6b8;--accent:#76a9fa;--green:#65cba0;--red:#e58b8b;--amber:#e9bd72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172438 0,#0d121b 55%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1240px;margin:auto;padding:26px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:13px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#4779bd,#263f62);display:grid;place-items:center;font-weight:800;letter-spacing:.5px}.brand h1{font-size:19px;line-height:1.25;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.userbar{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.panel{background:linear-gradient(180deg,rgba(24,34,48,.97),rgba(19,27,39,.97));border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 14px 36px #0002}.auth{max-width:450px;margin:7vh auto}.auth h2{margin:0 0 5px}.sub{color:var(--muted);margin:0 0 20px;font-size:13px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted);font-weight:600}.field input,.field textarea,.field select{width:100%;background:#0e1622;border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--text);outline:none}.field input:focus,.field textarea:focus{border-color:var(--accent)}.btn{border:1px solid var(--line);background:#243349;color:var(--text);border-radius:9px;padding:9px 13px;font-weight:650}.btn:hover{filter:brightness(1.13)}.btn.primary{background:#315b91;border-color:#477bb9}.btn.quiet{background:transparent}.btn.danger{color:#ffb4b4;border-color:#70464b;background:#3b252b}.btn.small{padding:6px 9px;font-size:12px}.full{width:100%}.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1}.hidden{display:none!important}.message{min-height:20px;color:var(--amber);font-size:13px;margin-top:9px}.gridstats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:16px}.stat{padding:16px 18px}.stat .label{font-size:12px;color:var(--muted)}.stat .value{font-size:25px;font-weight:750;letter-spacing:-.6px;margin-top:4px}.stat .hint{font-size:11px;color:var(--muted);margin-top:3px}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:16px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.sectionhead h2,.panel h2{font-size:16px;margin:0}.monthnav{display:flex;align-items:center;gap:10px}.monthnav strong{min-width:135px;text-align:center;font-size:14px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.weekday{text-align:center;color:var(--muted);font-size:11px;padding:4px 0}.day{min-height:75px;border:1px solid var(--line);border-radius:10px;background:#101824;padding:7px;position:relative;text-align:left;color:var(--text);display:flex;flex-direction:column;gap:5px}.day.empty{visibility:hidden}.day:hover{border-color:#5578a5}.day.selected{outline:2px solid var(--accent);border-color:var(--accent)}.day.today .daynum{background:#345b8d;color:white}.daynum{font-size:12px;width:23px;height:23px;border-radius:7px;display:grid;place-items:center}.daytime{font-size:11px;color:var(--green);font-weight:700}.daynote{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.day.sunday{background:#131923}.lock{position:absolute;right:7px;top:7px;color:var(--amber);font-size:12px}.day.locked .daynum{color:#9c8790}.day.today{border-color:#496b92}.legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:13px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}.editor h2{margin-bottom:3px}.editor .date-label{color:var(--muted);font-size:12px;margin-bottom:15px}.timeinputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.editor textarea{min-height:82px;resize:vertical}.sundaybox{border:1px solid #66543b;background:#2b261d;border-radius:10px;padding:11px;margin:12px 0;color:#e8c98f;font-size:12px}.quota-row{display:flex;align-items:end;gap:9px}.quota-row .field{flex:1}.quota-row input{max-width:160px}.graphpanel{margin-top:16px}.chart{height:190px;display:flex;align-items:end;gap:5px;padding:18px 2px 24px;border-bottom:1px solid var(--line);overflow-x:auto}.barwrap{flex:1;min-width:13px;height:100%;display:flex;align-items:end;position:relative;justify-content:center}.bar{width:min(24px,80%);min-height:2px;background:linear-gradient(180deg,#79aef4,#3c689e);border-radius:5px 5px 2px 2px;position:relative}.bar:hover{filter:brightness(1.25)}.bar.zero{background:#344052}.barlabel{position:absolute;bottom:-22px;font-size:9px;color:var(--muted)}.tooltip{position:fixed;z-index:10;background:#080d15;border:1px solid #3c4b60;border-radius:9px;padding:9px 11px;box-shadow:0 8px 24px #0008;font-size:12px;max-width:230px;pointer-events:none}.tooltip strong{display:block;color:#fff}.admin{margin-top:16px}.admin table{width:100%;border-collapse:collapse;font-size:12px}.admin th,.admin td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}.admin th{color:var(--muted);font-weight:600}.pill{border-radius:99px;padding:3px 8px;font-size:10px;background:#253b33;color:#91dfb9}.pill.off{background:#41292e;color:#f0aaaa}.muted{color:var(--muted)}.foot{text-align:center;color:#718095;font-size:11px;margin-top:28px}
+@media(max-width:850px){.gridstats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.day{min-height:66px}.shell{padding:18px 13px 45px}}
+@media(max-width:500px){.top{align-items:flex-start;flex-direction:column}.userbar{width:100%;justify-content:space-between}.brand h1{font-size:16px}.panel{padding:15px}.day{min-height:58px;padding:5px}.daynote{display:none}.daytime{font-size:10px}.monthnav strong{min-width:115px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">AKS</div><div><h1>AKS Employee Time Quota Tracker by template team</h1><p>Monthly work time, tracked clearly.</p></div></div>
+ <div class="userbar hidden" id="userbar"><span id="welcome"></span><button class="btn quiet small" id="logout">Sign out</button></div>
+</header>
+
+<section class="panel auth" id="auth">
+ <h2 id="authTitle">Welcome back</h2><p class="sub" id="authSub">Sign in to view your personal time records.</p>
+ <div id="loginFields">
+  <div class="field"><label>USERNAME</label><input id="loginUser" autocomplete="username" placeholder="Your username"></div>
+  <div class="field"><label>PASSWORD</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Your password"></div>
+  <button class="btn primary full" id="loginBtn">Sign in</button>
+ </div>
+ <div id="registerFields" class="hidden">
+  <div class="field"><label>USERNAME</label><input id="regUser" autocomplete="username" placeholder="3–32 characters"></div>
+  <div class="field"><label>EMAIL</label><input id="regEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+  <div class="field"><label>PASSWORD (12 characters minimum)</label><input id="regPass" type="password" autocomplete="new-password"></div>
+  <button class="btn primary full" id="registerBtn">Create employee account</button>
+ </div>
+ <div class="tabs"><button class="btn small" id="showLogin">Sign in</button><button class="btn small quiet" id="showRegister">Register</button></div>
+ <details style="margin-top:14px"><summary class="muted" style="font-size:12px;cursor:pointer">Initial administrator setup</summary>
+  <p class="sub" style="margin:8px 0">Use only once after configuring ADMIN_SETUP_SECRET in Cloudflare. Remove that secret after creating the first admin.</p>
+  <div class="field"><label>SETUP SECRET</label><input id="setupSecret" type="password"></div>
+  <div class="field"><label>ADMIN USERNAME</label><input id="adminUser"></div>
+  <div class="field"><label>ADMIN EMAIL</label><input id="adminEmail" type="email"></div>
+  <div class="field"><label>ADMIN PASSWORD (12 characters minimum)</label><input id="adminPass" type="password"></div>
+  <button class="btn full" id="bootstrapBtn">Create first administrator</button>
+ </details>
+ <div class="message" id="authMsg" role="status"></div>
+</section>
+
+<main id="app" class="hidden">
+ <section class="gridstats">
+  <div class="panel stat"><div class="label">MONTHLY QUOTA</div><div class="value" id="statQuota">—</div><div class="hint" id="quotaHint">Your saved monthly target</div></div>
+  <div class="panel stat"><div class="label">TOTAL WORKED</div><div class="value" id="statWorked">—</div><div class="hint">Recorded time this month</div></div>
+  <div class="panel stat"><div class="label">WORK DAYS LEFT</div><div class="value" id="statDays">—</div><div class="hint">Sundays are excluded</div></div>
+  <div class="panel stat"><div class="label">DAILY REMAINING AVERAGE</div><div class="value" id="statAverage">—</div><div class="hint">Remaining quota ÷ remaining workdays</div></div>
+ </section>
+
+ <div class="layout">
+  <section class="panel">
+   <div class="sectionhead"><h2>Monthly calendar</h2><div class="monthnav"><button class="btn small" id="prevMonth" aria-label="Previous month">‹</button><strong id="monthTitle"></strong><button class="btn small" id="nextMonth" aria-label="Next month">›</button></div></div>
+   <div class="calendar" id="calendar"></div>
+   <div class="legend"><span><i class="dot"></i> Time recorded</span><span>🔒 Sunday locked</span><span>Blue outline: selected</span></div>
+  </section>
+  <section class="panel editor">
+   <h2>Daily time entry</h2><div class="date-label" id="selectedLabel">Select a date from the calendar.</div>
+   <div id="sundayControl"></div>
+   <div class="timeinputs">
+    <div class="field"><label>HOUR</label><input id="hours" type="number" min="0" max="24" value="0"></div>
+    <div class="field"><label>MINUTE</label><input id="minutes" type="number" min="0" max="59" value="0"></div>
+   </div>
+   <div class="field"><label>NOTE (OPTIONAL)</label><textarea id="note" maxlength="500" placeholder="What did you work on?"></textarea></div>
+   <button class="btn primary full" id="saveEntry">Save daily entry</button>
+   <div class="message" id="entryMsg" role="status"></div>
+   <div style="border-top:1px solid var(--line);margin:18px 0 12px;padding-top:14px"><h2 style="margin-bottom:8px">Monthly quota</h2><p class="sub" style="margin-bottom:7px">This month can have its own saved quota without changing other months.</p>
+    <div class="quota-row"><div class="field"><label>QUOTA HOURS</label><input id="quotaHours" type="number" min="0" max="1666" step=".25"></div><button class="btn small" id="saveQuota">Save month</button></div>
+    <div class="muted" style="font-size:11px" id="quotaMode"></div>
+   </div>
+   <details style="border-top:1px solid var(--line);padding-top:13px"><summary style="cursor:pointer;font-size:13px">Personal default quota</summary><p class="sub" style="margin:8px 0">Changing this affects future months only. Existing monthly quotas stay unchanged.</p><div class="quota-row"><div class="field"><label>DEFAULT HOURS</label><input id="defaultQuotaHours" type="number" min="0" max="1666" step=".25"></div><button class="btn small" id="saveDefault">Save default</button></div></details>
+  </section>
+ </div>
+ <section class="panel graphpanel"><div class="sectionhead"><h2>Daily work time</h2><span class="muted" style="font-size:11px">Hover or tap a bar for details</span></div><div class="chart" id="chart"></div></section>
+ <section class="panel admin hidden" id="adminPanel"><div class="sectionhead"><h2>Administrator · Account management</h2><button class="btn small" id="refreshUsers">Refresh</button></div><div style="overflow:auto"><table><thead><tr><th>USERNAME</th><th>EMAIL</th><th>ROLE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="usersTable"></tbody></table></div><div class="message" id="adminMsg"></div></section>
+</main>
+<div class="foot">AKS Employee Time Quota Tracker · Timezone: Asia/Manila</div>
+</div>
+<div id="tooltip" class="tooltip hidden"></div>
+<script>
+const $ = id => document.getElementById(id);
+const state = {user:null, month:new Date().toISOString().slice(0,7), selected:null, entries:[], unlocked:[], quota:12000, defaultQuota:12000, override:false};
+const fmt = mins => { const h=Math.floor(mins/60),m=mins%60; return h+"h "+String(m).padStart(2,"0")+"m"; };
+const api = async (path, options={}) => {
+ const res=await fetch(path,{credentials:"same-origin",...options,headers:{"content-type":"application/json",...(options.headers||{})}});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok) throw new Error(data.error||"Request failed ("+res.status+")");
+ return data;
+};
+const post = (path,data) => api(path,{method:"POST",body:JSON.stringify(data)});
+const put = (path,data) => api(path,{method:"PUT",body:JSON.stringify(data)});
+const patch = (path,data) => api(path,{method:"PATCH",body:JSON.stringify(data)});
+const monthDate = () => new Date(Number(state.month.slice(0,4)),Number(state.month.slice(5,7))-1,1);
+const dateKey = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const localToday = () => {const d=new Date();return dateKey(d);};
+const escapeHtml = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function showAuth(mode){const reg=mode==="register";$("loginFields").classList.toggle("hidden",reg);$("registerFields").classList.toggle("hidden",!reg);$("authTitle").textContent=reg?"Create your account":"Welcome back";$("authSub").textContent=reg?"Register an employee account to start tracking time.":"Sign in to view your personal time records.";$("authMsg").textContent="";}
+$("showLogin").onclick=()=>showAuth("login");$("showRegister").onclick=()=>showAuth("register");
+$("loginBtn").onclick=async()=>{try{const r=await post("/api/login",{username:$("loginUser").value,password:$("loginPass").value});state.user=r.user;await enterApp();}catch(e){$("authMsg").textContent=e.message;}};
+$("registerBtn").onclick=async()=>{try{await post("/api/register",{username:$("regUser").value,email:$("regEmail").value,password:$("regPass").value});showAuth("login");$("authMsg").textContent="Account created. You can now sign in.";}catch(e){$("authMsg").textContent=e.message;}};
+$("bootstrapBtn").onclick=async()=>{try{const r=await post("/api/bootstrap-admin",{secret:$("setupSecret").value,username:$("adminUser").value,email:$("adminEmail").value,password:$("adminPass").value});$("authMsg").textContent=r.message;}catch(e){$("authMsg").textContent=e.message;}};
+$("logout").onclick=async()=>{try{await post("/api/logout",{});}finally{state.user=null;$("app").classList.add("hidden");$("userbar").classList.add("hidden");$("auth").classList.remove("hidden");}};
+async function enterApp(){ $("auth").classList.add("hidden");$("app").classList.remove("hidden");$("userbar").classList.remove("hidden");$("welcome").textContent="Signed in as "+state.user.username;$("adminPanel").classList.toggle("hidden",state.user.role!=="admin");state.selected=localToday();state.month=state.selected.slice(0,7);await loadMonth();if(state.user.role==="admin")loadUsers();}
+async function loadMonth(){const data=await api("/api/data?month="+state.month);state.entries=data.entries;state.unlocked=data.unlockedSundays;state.quota=data.quotaMinutes;state.defaultQuota=data.defaultQuotaMinutes;state.override=data.isMonthOverride;$("quotaHours").value=(state.quota/60).toFixed(2).replace(/\.00$/,"");$("defaultQuotaHours").value=(state.defaultQuota/60).toFixed(2).replace(/\.00$/,"");$("quotaMode").textContent=state.override?"Using a saved override for "+state.month+".":"Using your personal default for "+state.month+".";render();}
+function entryFor(date){return state.entries.find(e=>e.work_date===date);}
+function render(){renderCalendar();renderStats();renderChart();renderEditor();}
+function renderCalendar(){const d=monthDate(),year=d.getFullYear(),month=d.getMonth(),first=d.getDay(),days=new Date(year,month+1,0).getDate();$("monthTitle").textContent=d.toLocaleDateString("en",{month:"long",year:"numeric"});let html=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>'<div class="weekday">'+x+'</div>').join("");for(let i=0;i<first;i++)html+='<div class="day empty"></div>';for(let n=1;n<=days;n++){const date=dateKey(new Date(year,month,n)),sun=new Date(year,month,n).getDay()===0,unlocked=state.unlocked.includes(date),e=entryFor(date),today=date===localToday();let cls="day"+(sun?" sunday":"")+(sun&&!unlocked?" locked":"")+(date===state.selected?" selected":"")+(today?" today":"");html+=`<button class="${cls}" data-date="${date}"><span class="daynum">${n}</span>${sun&&!unlocked?'<span class="lock">🔒</span>':''}${e&&e.minutes?'<span class="daytime">'+fmt(e.minutes)+'</span>':''}${e&&e.note?'<span class="daynote">'+escapeHtml(e.note)+'</span>':''}</button>`;} $("calendar").innerHTML=html;$("calendar").querySelectorAll("[data-date]").forEach(b=>b.onclick=()=>{state.selected=b.dataset.date;renderEditor();renderCalendar();});}
+function remainingWorkdays(){const today=localToday(),start=state.month+"-01",last=new Date(Number(state.month.slice(0,4)),Number(state.month.slice(5,7)),0).getDate();let count=0;for(let n=1;n<=last;n++){const date=state.month+"-"+String(n).padStart(2,"0");if(date>=today&&new Date(date+"T12:00:00").getDay()!==0)count++;}return count;}
+function renderStats(){const worked=state.entries.reduce((a,e)=>a+e.minutes,0),left=remainingWorkdays(),remaining=Math.max(0,state.quota-worked);$("statQuota").textContent=fmt(state.quota);$("statWorked").textContent=fmt(worked);$("statDays").textContent=left;$("statAverage").textContent=left?fmt(Math.ceil(remaining/left)):fmt(remaining);$("quotaHint").textContent=state.override?"Saved override for "+state.month:"Personal default applied to this month";}
+function renderEditor(){const date=state.selected;if(!date){$("selectedLabel").textContent="Select a date from the calendar.";$("sundayControl").innerHTML="";return;}const d=new Date(date+"T12:00:00"),sun=d.getDay()===0,unlocked=state.unlocked.includes(date),e=entryFor(date);$("selectedLabel").textContent=d.toLocaleDateString("en",{weekday:"long",month:"long",day:"numeric",year:"numeric"});$("hours").value=e?Math.floor(e.minutes/60):0;$("minutes").value=e?e.minutes%60:0;$("note").value=e?e.note:"";$("entryMsg").textContent="";$("saveEntry").disabled=sun&&!unlocked;$("saveEntry").style.opacity=sun&&!unlocked?".45":"1";$("sundayControl").innerHTML=sun?(unlocked?'<div class="sundaybox">This Sunday is unlocked. You can record time for this date. <button class="btn small" id="lockSunday">Lock again</button></div>':'<div class="sundaybox">🔒 Sunday entries are locked by default. <div style="margin-top:8px"><button class="btn small" id="unlockSunday">Unlock this Sunday for time entry</button></div></div>'):"";if(sun&&unlocked)$("lockSunday").onclick=()=>toggleSunday(false);if(sun&&!unlocked)$("unlockSunday").onclick=()=>toggleSunday(true);}
+async function toggleSunday(unlock){try{await post(unlock?"/api/sunday/unlock":"/api/sunday/lock",{date:state.selected});await loadMonth();}catch(e){$("entryMsg").textContent=e.message;}}
+$("saveEntry").onclick=async()=>{const h=Number($("hours").value),m=Number($("minutes").value);if(!Number.isInteger(h)||h<0||h>24||!Number.isInteger(m)||m<0||m>59||h*60+m>1440){$("entryMsg").textContent="Enter a valid time between 0 and 24 hours.";return;}try{await put("/api/entry",{date:state.selected,minutes:h*60+m,note:$("note").value});await loadMonth();$("entryMsg").textContent="Entry saved successfully.";}catch(e){$("entryMsg").textContent=e.message;}};
+$("saveQuota").onclick=async()=>{const hours=Number($("quotaHours").value),mins=Math.round(hours*60);if(!Number.isFinite(hours)||hours<0||hours>1666){$("entryMsg").textContent="Enter a valid monthly quota.";return;}try{await put("/api/quota",{month:state.month,quotaMinutes:mins});await loadMonth();$("entryMsg").textContent="Monthly quota saved."; }catch(e){$("entryMsg").textContent=e.message;}};
+$("saveDefault").onclick=async()=>{const hours=Number($("defaultQuotaHours").value),mins=Math.round(hours*60);if(!Number.isFinite(hours)||hours<0||hours>1666){$("entryMsg").textContent="Enter a valid default quota.";return;}try{await patch("/api/settings",{defaultQuotaMinutes:mins});await loadMonth();$("entryMsg").textContent="Default quota saved. Existing month overrides were not changed.";}catch(e){$("entryMsg").textContent=e.message;}};
+$("prevMonth").onclick=async()=>{const d=monthDate();d.setMonth(d.getMonth()-1);state.month=dateKey(d).slice(0,7);state.selected=state.month+"-01";await loadMonth();};
+$("nextMonth").onclick=async()=>{const d=monthDate();d.setMonth(d.getMonth()+1);state.month=dateKey(d).slice(0,7);state.selected=state.month+"-01";await loadMonth();};
+function renderChart(){const d=monthDate(),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),max=Math.max(60,...state.entries.map(e=>e.minutes));let html="";for(let n=1;n<=last;n++){const date=state.month+"-"+String(n).padStart(2,"0"),e=entryFor(date),mins=e?.minutes||0,height=mins?Math.max(3,mins/max*100):2;html+=`<div class="barwrap"><div class="bar ${mins?"":"zero"}" tabindex="0" data-date="${date}" style="height:${height}%" aria-label="${date}, ${fmt(mins)}"></div><span class="barlabel">${n}</span></div>`;} $("chart").innerHTML=html;$("chart").querySelectorAll(".bar").forEach(bar=>{const show=ev=>{const e=entryFor(bar.dataset.date),tip=$("tooltip");tip.innerHTML='<strong>'+new Date(bar.dataset.date+"T12:00:00").toLocaleDateString("en",{month:"short",day:"numeric",year:"numeric"})+'</strong>'+fmt(e?.minutes||0)+(e?.note?'<div style="color:#aab6c6;margin-top:4px">'+escapeHtml(e.note.slice(0,100))+'</div>':'');tip.classList.remove("hidden");let x=ev.clientX||bar.getBoundingClientRect().left,y=ev.clientY||bar.getBoundingClientRect().top;tip.style.left=Math.min(innerWidth-245,Math.max(8,x+10))+"px";tip.style.top=Math.max(8,y-70)+"px";};bar.addEventListener("mouseenter",show);bar.addEventListener("mousemove",show);bar.addEventListener("mouseleave",()=>$("tooltip").classList.add("hidden"));bar.addEventListener("focus",show);bar.addEventListener("blur",()=>$("tooltip").classList.add("hidden"));bar.addEventListener("click",ev=>{show(ev);state.selected=bar.dataset.date;renderEditor();renderCalendar();});});}
+async function loadUsers(){try{const r=await api("/api/admin/users");$("usersTable").innerHTML=r.users.map(u=>'<tr><td>'+escapeHtml(u.username)+'</td><td>'+escapeHtml(u.email)+'</td><td>'+escapeHtml(u.role)+'</td><td><span class="pill '+(u.active?"":"off")+'">'+(u.active?"Active":"Inactive")+'</span></td><td><button class="btn small" data-toggle="'+u.id+'" data-active="'+(!u.active)+'">'+(u.active?"Deactivate":"Activate")+'</button> <button class="btn small" data-role="'+u.id+'" data-next="'+(u.role==="admin"?"employee":"admin")+'">'+(u.role==="admin"?"Make employee":"Make admin")+'</button> <button class="btn danger small" data-delete="'+u.id+'">Delete</button></td></tr>').join("");$("usersTable").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>adminChange(b.dataset.toggle,{active:b.dataset.active==="true"}));$("usersTable").querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>adminChange(b.dataset.role,{role:b.dataset.next}));$("usersTable").querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(confirm("Permanently delete this account and its time records?")){try{await api("/api/admin/users/"+b.dataset.delete,{method:"DELETE"});loadUsers();}catch(e){$("adminMsg").textContent=e.message;}}});}catch(e){$("adminMsg").textContent=e.message;}}
+async function adminChange(id,data){try{await patch("/api/admin/users/"+id,data);await loadUsers();}catch(e){$("adminMsg").textContent=e.message;}}
+$("refreshUsers").onclick=loadUsers;
+(async()=>{try{const r=await api("/api/me");state.user=r.user;await enterApp();}catch(e){/* signed out */}})();
+</script>
+</body></html>
