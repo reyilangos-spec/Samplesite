@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS users (
   role TEXT NOT NULL DEFAULT 'employee' CHECK (role IN ('employee','admin')),
   active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0,1)),
   default_quota_minutes INTEGER NOT NULL DEFAULT 12000,
+  avatar_data TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
