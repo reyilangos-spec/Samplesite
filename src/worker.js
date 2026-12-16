@@ -32,13 +32,13 @@ async function currentUser(request, env) {
   const token = getCookie(request, COOKIE);
   if (!token) return null;
   const tokenHash = await digest(token);
-  const row = await env.DB.prepare(`SELECT u.id,u.username,u.email,u.role,u.active,u.default_quota_minutes
+  const row = await env.DB.prepare(`SELECT u.id,u.username,u.email,u.role,u.active,u.default_quota_minutes,u.avatar_data
     FROM sessions s JOIN users u ON u.id=s.user_id
     WHERE s.token_hash=? AND s.expires_at > datetime('now') AND u.active=1`).bind(tokenHash).first();
   return row || null;
 }
 function publicUser(u) {
-  return { id:u.id, username:u.username, email:u.email, role:u.role, defaultQuotaMinutes:u.default_quota_minutes };
+  return { id:u.id, username:u.username, email:u.email, role:u.role, defaultQuotaMinutes:u.default_quota_minutes, avatarData:u.avatar_data || null };
 }
 async function requireOrigin(request) {
   const origin = request.headers.get("Origin");
@@ -126,7 +126,7 @@ async function api(request, env) {
     }
     if (b.email !== undefined) {
       const email = String(b.email).trim().toLowerCase();
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254) return fail("Enter a valid email address.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return fail("Enter a valid email address.");
       updates.push({sql:"UPDATE users SET email=? WHERE id=?",args:[email,user.id]});
     }
     if (b.newPassword !== undefined && b.newPassword !== "") {
@@ -135,11 +135,17 @@ async function api(request, env) {
       const hash = await passwordHash(b.newPassword,salt);
       updates.push({sql:"UPDATE users SET password_hash=?,password_salt=? WHERE id=?",args:[hash,salt,user.id]});
     }
+    if (b.avatarData !== undefined) {
+      if (b.avatarData !== null) {
+        if (typeof b.avatarData !== "string" || !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(b.avatarData) || b.avatarData.length > 410000) return fail("Profile photo must be PNG, JPG, or WebP and no larger than 300 KB.");
+      }
+      updates.push({sql:"UPDATE users SET avatar_data=? WHERE id=?",args:[b.avatarData,user.id]});
+    }
     if (!updates.length) return fail("No profile changes were provided.");
     try {
       await env.DB.batch(updates.map(x=>env.DB.prepare(x.sql).bind(...x.args)));
     } catch { return fail("That username or email is already being used by another account.",409); }
-    const updated = await env.DB.prepare("SELECT id,username,email,role,default_quota_minutes FROM users WHERE id=?").bind(user.id).first();
+    const updated = await env.DB.prepare("SELECT id,username,email,role,default_quota_minutes,avatar_data FROM users WHERE id=?").bind(user.id).first();
     return json({user:publicUser(updated),message:"Profile updated."});
   }
 
