@@ -137,7 +137,7 @@ async function api(request, env) {
     }
     if (b.avatarData !== undefined) {
       if (b.avatarData !== null) {
-        if (typeof b.avatarData !== "string" || !/^data:image\\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(b.avatarData) || b.avatarData.length > 410000) return fail("Profile photo must be PNG, JPG, or WebP and no larger than 300 KB.");
+        if (typeof b.avatarData !== "string" || !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(b.avatarData) || b.avatarData.length > 410000) return fail("Profile photo must be PNG, JPG, or WebP and no larger than 300 KB.");
       }
       updates.push({sql:"UPDATE users SET avatar_data=? WHERE id=?",args:[b.avatarData,user.id]});
     }
