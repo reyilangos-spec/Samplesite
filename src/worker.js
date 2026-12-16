@@ -208,7 +208,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) {
       try { return await api(request,env); }
-      catch (error) { console.error("API error",error); return fail("A server error occurred. Check Worker logs for details.",500); }
+      catch (error) { console.error("API error details", error?.name || "UnknownError", error?.message || String(error), error?.stack || "No stack available"); return fail("A server error occurred. Check Worker logs for details.",500); }
     }
     return env.ASSETS.fetch(request);
   }
