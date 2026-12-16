@@ -83,7 +83,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1240px
 <div id="tooltip" class="tooltip hidden"></div>
 <script>
 const $ = id => document.getElementById(id);
-const initialNow = new Date(); const initialMonth = initialNow.getFullYear()+"-"+String(initialNow.getMonth()+1).padStart(2,"0");
+const initialMonth = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit"}).format(new Date());
 const state = {user:null, month:initialMonth, selected:null, entries:[], unlocked:[], quota:12000, defaultQuota:12000, override:false};
 const fmt = mins => { const h=Math.floor(mins/60),m=mins%60; return h+"h "+String(m).padStart(2,"0")+"m"; };
 const api = async (path, options={}) => {
@@ -97,7 +97,7 @@ const put = (path,data) => api(path,{method:"PUT",body:JSON.stringify(data)});
 const patch = (path,data) => api(path,{method:"PATCH",body:JSON.stringify(data)});
 const monthDate = () => new Date(Number(state.month.slice(0,4)),Number(state.month.slice(5,7))-1,1);
 const dateKey = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const localToday = () => {const d=new Date();return dateKey(d);};
+const localToday = () => {const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const v=Object.fromEntries(p.map(x=>[x.type,x.value]));return v.year+"-"+v.month+"-"+v.day;};
 const escapeHtml = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function showAuth(mode){const reg=mode==="register";$("loginFields").classList.toggle("hidden",reg);$("registerFields").classList.toggle("hidden",!reg);$("authTitle").textContent=reg?"Create your account":"Welcome back";$("authSub").textContent=reg?"Register an employee account to start tracking time.":"Sign in to view your personal time records.";$("authMsg").textContent="";}
 $("showLogin").onclick=()=>showAuth("login");$("showRegister").onclick=()=>showAuth("register");
